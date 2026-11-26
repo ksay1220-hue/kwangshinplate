@@ -881,6 +881,16 @@ header .links a {letter-spacing:.075em;}
 }
 </style>
 <style id="ks-v48">#works .work,#works .work .media-slot,#works .work .media-slot *,#works .ks-mobile-photo-tap{cursor:pointer!important;}  </style><style id="ks-v56">
+/* v61 — narrow PC windows only (no change on phones/tablets or at ≥951px) */
+/* 02 heading: keep text to the right of the material cards between 601–767px */
+@media (min-width:601px) and (max-width:767px){#products .heading-right{width:calc(55% - 16px)!important;margin-left:auto!important}}
+/* service photo hover-zoom: grow inward and stay inside the window below 951px */
+@media (hover:hover) and (pointer:fine) and (max-width:950px){
+ .service-thumb:hover{transform:scale(1.6) translateY(-4px)}
+ .service-thumbs .service-thumb:first-child{transform-origin:left center}
+ .service-thumbs .service-thumb:last-child{transform-origin:right center}
+ .service-photo-card:has(.service-thumb:hover){overflow:visible!important}
+}
 /* v60 — single left-aligned footer block (company name, address, TEL | FAX, e-mail), copyright below */
 .footer .ks-footer-v60{display:block;text-align:left;line-height:1.8}
 .footer .ks-footer-v60 .ks-f-name{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:4px}
