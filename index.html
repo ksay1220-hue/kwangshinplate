@@ -1323,4 +1323,21 @@ html{scroll-behavior:smooth}
  var nx=document.getElementById('ks-next');
  if(nx&&/^https?:/.test(location.protocol))nx.value=location.origin+location.pathname+'#ks-sent';
 })();
+</script><script id="ks-v64-brand-fit">
+(function(){
+ /* Stretch the English name so it starts and ends exactly under the Korean name, on any screen and font. */
+ var ko=document.querySelector('header .brand .brand-ko'),en=document.querySelector('header .brand small');if(!ko||!en)return;
+ function inkWidth(el){var r=document.createRange();r.selectNodeContents(el);var w=r.getBoundingClientRect().width;
+  var ls=parseFloat(getComputedStyle(el).letterSpacing)||0;return w-ls;}
+ function fit(){
+  en.style.setProperty('letter-spacing','0px','important');en.style.setProperty('word-spacing','0px','important');en.style.setProperty('margin-right','0px','important');
+  var target=inkWidth(ko),base=inkWidth(en),n=en.textContent.length;if(!target||n<2)return;
+  var ls=Math.max(-1,(target-base)/(n-1));
+  en.style.setProperty('letter-spacing',ls.toFixed(3)+'px','important');
+  en.style.setProperty('margin-right',(-ls).toFixed(3)+'px','important');
+ }
+ var t;function req(){clearTimeout(t);t=setTimeout(fit,60);}
+ fit();window.addEventListener('resize',req,{passive:true});window.addEventListener('load',fit);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
 </script></body></html>
